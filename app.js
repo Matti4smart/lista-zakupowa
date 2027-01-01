@@ -409,7 +409,7 @@ function ustawienia() {
   ${instal ? '<button class="bt gl" data-a="instal">Zainstaluj na tym urządzeniu</button>' : ''}
   <h4>Wspólna lista</h4>
   ${C.api ? `<p>Połączono z Arkuszem Google. ${blad ? 'Stan: ' + esc(blad) + '.' : brudne.size ? `Do wysłania: ${brudne.size}.` : 'Wszystko zapisane.'}</p><div class="wr"><button class="bt" data-a="udo">Zaproś domownika</button><button class="bt zl" data-a="rozlacz">Rozłącz</button></div>` :
-    `<p>Adres i klucz dostaniesz z Apps Script, kroki są w pliku INSTRUKCJA.</p><label>Adres aplikacji internetowej (kończy się na /exec)<input id="ua" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><label>Klucz<input id="uk" autocomplete="off"></label><button class="bt gl" data-a="polacz">Połącz</button>`}
+    `<p>Masz link z zaproszeniem? Wklej go tutaj.</p><label>Link z zaproszeniem<input id="ul" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://…/#p=…"></label><button class="bt gl" data-a="zlinku">Dołącz do wspólnej listy</button><p>Albo połącz pierwsze urządzenie adresem i kluczem z Apps Script.</p><label>Adres aplikacji internetowej (kończy się na /exec)<input id="ua" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><label>Klucz<input id="uk" autocomplete="off"></label><button class="bt" data-a="polacz">Połącz</button>`}
   <h4>Kolejność działów w Twoim sklepie</h4>
   <div>${dzialy().map(([k, n], i, a) => `<div class="rz" style="min-height:52px"><span style="flex:1">${esc(n)}</span><button class="plus" data-a="gora" data-id="${k}" ${i ? '' : 'disabled style="opacity:.3"'} aria-label="${esc(n)} wyżej"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button><button class="plus" data-a="dolu" data-id="${k}" ${i < a.length - 1 ? '' : 'disabled style="opacity:.3"'} aria-label="${esc(n)} niżej"><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg></button></div>`).join('')}</div>`);
 }
@@ -417,9 +417,14 @@ const przes = (k, o) => { const a = dzialy().map(d => d[0]), i = a.indexOf(k), j
 $('#ust').onclick = ustawienia;
 Object.assign(A, {
   ustaw: ustawienia, udo: () => $('#udo').click(), gora: k => przes(k, -1), dolu: k => przes(k, 1),
-  zapros: () => wyslij({ title: 'Koszyk', text: 'Nasza wspólna lista zakupów. Otwórz i zainstaluj:', url: linkZapr() }),
+  zapros: () => wyslij({ title: 'Lista zakupowa', text: 'Nasza wspólna lista zakupów. Otwórz i zainstaluj:', url: linkZapr() }),
   tekst: () => wyslij({ text: tekstListy() }),
   async instal() { instal.prompt(); await instal.userChoice; instal = null; $('#dlg').close(); },
+  zlinku() {
+    const m = $('#ul').value.match(/#p=([\w-]+)/);
+    try { const [a, k] = odszyfr(m[1]); if (!dobryApi(a) || !k) throw 0; polacz(a, k); $('#dlg').close(); tost('Połączono ze wspólną listą'); }
+    catch { tost('To nie wygląda na link z zaproszeniem. Skopiuj go w całości.'); }
+  },
   polacz() { const a = $('#ua').value.trim(), k = $('#uk').value.trim(); if (!dobryApi(a)) return tost('Adres powinien zaczynać się od https://script.google.com i kończyć na /exec'); if (!k) return tost('Wklej klucz z dziennika Apps Script'); polacz(a, k); $('#dlg').close(); tost('Łączę z arkuszem…'); },
   rozlacz() { C.api = C.key = ''; C.rev = 0; blad = ''; zapisz(); rysuj(); $('#dlg').close(); tost('Rozłączono. Lista została na tym urządzeniu.'); },
   dolacz() { const [a, k] = A._zap; polacz(a, k); $('#dlg').close(); tost('Połączono ze wspólną listą'); },

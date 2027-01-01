@@ -1,13 +1,13 @@
-# Koszyk: uruchomienie krok po kroku
+# Lista zakupowa: uruchomienie krok po kroku
 
 Bez kroków 2 i 3 aplikacja też działa, ale tylko na jednym urządzeniu.
 
 ## 1. Strona na GitHub Pages (jak Magazyn i Ludzie)
 
-1. github.com > New repository > nazwa `koszyk` > Public > Create.
+1. github.com > New repository > nazwa `lista-zakupowa` > Public > Create.
 2. „uploading an existing file” > przeciągnij wszystko z rozpakowanego folderu, razem z folderami `icons` i `fonts` > Commit changes.
 3. Settings > Pages > Source: Deploy from a branch > `main`, `/ (root)` > Save.
-4. Po chwili aplikacja działa pod `https://TWOJ-LOGIN.github.io/koszyk/`.
+4. Po chwili aplikacja działa pod `https://TWOJ-LOGIN.github.io/lista-zakupowa/`.
 
 Własny adres, np. `zakupy.perfecteye.pl`: u dostawcy domeny dodaj rekord CNAME `zakupy` > `TWOJ-LOGIN.github.io`, potem wpisz domenę w Settings > Pages > Custom domain i zaznacz Enforce HTTPS. Zdecyduj o adresie przed wysłaniem zaproszenia, bo po zmianie adresu każde urządzenie trzeba połączyć od nowa.
 
@@ -23,7 +23,17 @@ Własny adres, np. `zakupy.perfecteye.pl`: u dostawcy domeny dodaj rekord CNAME 
 
 1. W aplikacji: Udostępnij > Wyślij zaproszenie.
 2. Żona otwiera link w Chrome (na iPhonie w Safari) i naciska „Dołącz”. Ten sam link otwórz u siebie na komputerze.
-3. Instalacja na telefonie: Ustawienia w aplikacji > Zainstaluj, albo menu Chrome ⋮ > Dodaj do ekranu głównego > Zainstaluj. Na iPhonie: Udostępnij > Do ekranu początkowego, a potem w zainstalowanej aplikacji wklej adres i klucz ręcznie.
+3. Instalacja na Androidzie: Ustawienia w aplikacji > Zainstaluj na tym urządzeniu.
+
+### iPhone (np. iPhone 16)
+
+1. W wiadomości przytrzymaj link z zaproszeniem i wybierz Kopiuj. Przyda się w kroku 5.
+2. Otwórz Safari (nie przeglądarkę wewnątrz Messengera czy WhatsAppa) i wejdź na `zakupy.perfecteye.pl`.
+3. Stuknij trzy kropki obok paska adresu > Udostępnij > Do ekranu początkowego. Na starszym iOS ikona Udostępnij (kwadrat ze strzałką) jest od razu na dolnym pasku.
+4. Zostaw włączone otwieranie jako aplikacja internetowa, nazwa „Lista zakupowa” > Dodaj.
+5. Otwórz aplikację z nowej ikony > Ustawienia (suwaki u góry po prawej) > wklej link w pole „Link z zaproszeniem” > Dołącz do wspólnej listy.
+
+Krok 5 robi się w zainstalowanej aplikacji, nie w Safari: na iPhonie mają one osobną pamięć.
 
 Link z zaproszeniem działa jak klucz do domu: kto go ma, widzi i zmienia listę. Gdyby wyciekł, uruchom w Apps Script funkcję `nowyKlucz` i połącz urządzenia ponownie.
 

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Koszyk - lista zakupów",
-  "short_name": "Koszyk",
+  "name": "Lista zakupowa",
+  "short_name": "Lista zakupowa",
   "description": "Wspólna lista zakupów z historią i podpowiedziami",
   "lang": "pl",
   "start_url": "./",

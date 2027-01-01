@@ -1,5 +1,5 @@
 // Aplikacja otwiera się z pamięci telefonu (także bez zasięgu), a nową wersję dociąga w tle.
-const V = 'koszyk-1';
+const V = 'koszyk-2';
 const PLIKI = ['./', 'index.html', 'app.js', 'dane.js', 'manifest.json', 'icons/icon-192.png', 'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(PLIKI)).then(() => self.skipWaiting()));
